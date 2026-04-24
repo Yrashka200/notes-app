@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Notes - Obsidian Style</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Quick Notes</h1>
+        <div>
+            <button class="add-note-btn" onclick="openNoteDialog()">📝 + Add Note</button>
+            <button id="themeToggleBtn" class="theme-toggle-btn">🌛</button>
+        </div>
+    </header>
+    
+    <main id="NotesContainer" class="notes-grid"></main>
+    
+    <dialog id="noteDialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="dialogTitle">Add new Note</h2>
+                <button class="close-btn" onclick="closeNoteDialog()">×</button>
+            </div>
+
+            <div class="editor-toolbar">
+                <button type="button" onclick="insertMarkdown('**', '**')" title="Bold">B</button>
+                <button type="button" onclick="insertMarkdown('*', '*')" title="Italic">I</button>
+                <button type="button" onclick="insertMarkdown('~~', '~~')" title="Strikethrough">S</button>
+                <button type="button" onclick="insertMarkdown('# ', '')" title="Heading 1">H1</button>
+                <button type="button" onclick="insertMarkdown('## ', '')" title="Heading 2">H2</button>
+                <button type="button" onclick="insertMarkdown('### ', '')" title="Heading 3">H3</button>
+                <button type="button" onclick="insertMarkdown('- ', '')" title="Bullet List">•</button>
+                <button type="button" onclick="insertMarkdown('1. ', '')" title="Numbered List">1.</button>
+                <button type="button" onclick="insertMarkdown('> ', '')" title="Quote">"</button>
+                <button type="button" onclick="insertMarkdown('```\n', '\n```')" title="Code Block">{ }</button>
+                <button type="button" onclick="insertMarkdown('[', '](url)')" title="Link">🔗</button>
+            </div>
+
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="noteTitle" class="form-label">Title</label>
+                    <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteContent" class="form-label">Content (Markdown supported)</label>
+                    <textarea id="noteContent" class="form-textarea" placeholder="Supports Markdown: **bold**, *italic*, `code`, ```code blocks```, - lists, > quotes, [links](url)..." required></textarea>
+                    <div class="markdown-hint">✨ Markdown formatting supported! Use **bold**, *italic*, `code`, etc.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fileInput" class="form-label">Attach File (max 5MB)</label>
+                    <input type="file" id="fileInput" class="form-input" accept="*/*">
+                    <div id="selectedFileInfo" class="selected-file-info" style="display: none; margin-top: 8px; font-size: 12px; color: #667eea;"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeNoteDialog()">Cancel</button>
+                    <button type="submit" class="save-btn">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+</body>
+</html>
